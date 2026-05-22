@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenQStore - Sản Phẩm</title>
+    <!-- CSS Thuần -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container flex items-center justify-between w-full">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">Z</div>
+                <span>ZenQ<span style="color: var(--brand-deep)">Store</span></span>
+            </a>
+            <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <div class="dropdown">
+                    <a href="cuahang.html" class="active" style="display: flex; align-items: center; gap: 0.25rem;">Sản Phẩm <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="cuahang.html?cat=keyboard">Bàn Phím Cơ</a>
+                        <a href="cuahang.html?cat=mouse">Chuột Gaming</a>
+                        <a href="cuahang.html?cat=headset">Tai Nghe Audio</a>
+                        <a href="cuahang.html?cat=desk">Góc Làm Việc</a>
+                    </div>
+                </div>
+                <a href="khuyenmai.html">Khuyến Mãi <span class="badge">HOT</span></a>
+                <a href="setup.html">Góc Gaming</a>
+                <div class="dropdown">
+                    <a href="lab.html" style="display: flex; align-items: center; gap: 0.25rem;">Lab <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="LAB/lab1/lab.html">Lab 1: HTML</a>
+                        <a href="LAB/lab2/lab.html">Lab 2: Table & List</a>
+                        <a href="LAB/lab3/lab.html">Lab 3: Frame & Form</a>
+                        <a href="LAB/lab4/lab.html">Lab 4: CSS cơ bản</a>
+                        <a href="LAB/lab5/lab.html">Lab 5: Thuộc tính CSS</a>
+                        <a href="LAB/lab6/lab.html">Lab 6: Layout CSS</a>
+                        <a href="LAB/lab7/lab.html">Lab 7: Javascript</a>
+                        <a href="LAB/lab8/lab.html">Lab 8: JS nâng cao</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i> Giỏ Hàng
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-view container shop-page" style="margin-top: 2rem;">
+        <div class="mobile-filter-bar">
+            <button class="btn btn-outline btn-sm filter-toggle" type="button" onclick="toggleFilterPanel()">Bộ lọc</button>
+            <span>Chạm để chọn</span>
+        </div>
+        <div class="flex gap-8">
+            <!-- Sidebar (Bộ Lọc) -->
+            <aside style="width: 250px; flex-shrink: 0;">
+                <div class="card" style="position: sticky; top: 100px;">
+                    <button class="btn btn-outline btn-sm filter-close" type="button" onclick="toggleFilterPanel()" style="width: 100%; margin-bottom: 1rem;">Đóng</button>
+                    <h3 class="mb-4"><i class="fa-solid fa-sliders"></i> Bộ Lọc</h3>
+                    
+                    <div class="mb-4">
+                        <h4 class="mb-2" style="font-size: 0.9rem">Danh Mục</h4>
+                        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; cursor: pointer;">
+                            <input type="checkbox" class="filter-category" value="keyboard" onchange="applyFilters()"> Bàn Phím Cơ
+                        </label>
+                        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; cursor: pointer;">
+                            <input type="checkbox" class="filter-category" value="mouse" onchange="applyFilters()"> Chuột Gaming
+                        </label>
+                        <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; cursor: pointer;">
+                            <input type="checkbox" class="filter-category" value="headset" onchange="applyFilters()"> Tai Nghe Audio
+                        </label>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="mb-2" style="font-size: 0.9rem">Khoảng Giá</h4>
+                        <input type="range" id="price-range" min="500000" max="6000000" step="500000" value="6000000" style="width: 100%; accent-color: var(--brand-deep);" oninput="updatePriceValue(this.value); applyFilters()">
+                        <div class="flex justify-between" style="font-size: 0.75rem; color: var(--brand-text); opacity: 0.7; margin-top: 0.5rem;">
+                            <span>500K</span>
+                            <span id="price-display">Dưới 6.0Tr</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline" style="width: 100%; padding: 0.5rem;" onclick="resetFilters()">Xóa Bộ Lọc</button>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div style="flex-grow: 1;">
+                <div class="flex justify-between items-center mb-4">
+                    <p id="results-count" style="font-size: 0.9rem; font-weight: 600;">Đang tải...</p>
+                    <select id="sort-select" onchange="applyFilters()" style="padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--brand-blue);">
+                        <option value="default">Sắp xếp: Mặc định</option>
+                        <option value="price-asc">Giá: Thấp đến Cao</option>
+                        <option value="price-desc">Giá: Cao đến Thấp</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-4 gap-6" id="shop-products-grid">
+                    <!-- Shop items sẽ được render bằng JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="margin-top: 4rem;">
+        <div class="container flex justify-center">
+            <p style="font-size: 0.95rem; text-align: center; width: 100%;">Tên: Trần Lâm Quốc Anh | Lớp: D23-TH06 | Ca: thứ 6 Ca 1</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

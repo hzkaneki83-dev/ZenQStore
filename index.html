@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenQStore - Trang Chủ</title>
+    <!-- CSS Thuần -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/setup.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container flex items-center justify-between w-full">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">Z</div>
+                <span>ZenQ<span style="color: var(--brand-deep)">Store</span></span>
+            </a>
+            <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Trang Chủ</a>
+                <div class="dropdown">
+                    <a href="cuahang.html" style="display: flex; align-items: center; gap: 0.25rem;">Sản Phẩm <i
+                            class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="cuahang.html?cat=keyboard">Bàn Phím Cơ</a>
+                        <a href="cuahang.html?cat=mouse">Chuột Gaming</a>
+                        <a href="cuahang.html?cat=headset">Tai Nghe Audio</a>
+                    </div>
+                </div>
+                <a href="khuyenmai.html">Khuyến Mãi <span class="badge">HOT</span></a>
+                <a href="setup.html">Góc Gaming</a>
+                <div class="dropdown">
+                    <a href="lab.html" style="display: flex; align-items: center; gap: 0.25rem;">Lab <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="LAB/lab1/lab.html">Lab 1: HTML</a>
+                        <a href="LAB/lab2/lab.html">Lab 2: Table & List</a>
+                        <a href="LAB/lab3/lab.html">Lab 3: Frame & Form</a>
+                        <a href="LAB/lab4/lab.html">Lab 4: CSS cơ bản</a>
+                        <a href="LAB/lab5/lab.html">Lab 5: Thuộc tính CSS</a>
+                        <a href="LAB/lab6/lab.html">Lab 6: Layout CSS</a>
+                        <a href="LAB/lab7/lab.html">Lab 7: Javascript</a>
+                        <a href="LAB/lab8/lab.html">Lab 8: JS nâng cao</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i> Giỏ Hàng
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-view container">
+
+        <!-- Hero Banner -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge"
+                    style="background: white; color: var(--brand-deep); border: 1px solid var(--brand-blue)">MỚI
+                    2026</span>
+                <h1>ZenQStore</h1>
+                <p class="mb-8">Cửa hàng ZenQ chính thức, gear đơn giản dành cho học và chơi game.</p>
+                <a href="cuahang.html" class="btn btn-primary">Xem Sản Phẩm <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-img-group">
+                <div class="hero-img-card">
+                    <img src="img/razer_keyboard_chroma.jpg" alt="Razer Chroma">
+                    <span>Razer Chroma</span>
+                </div>
+                <div class="hero-img-card">
+                    <img src="img/razer_keyboard_white_edition.jpg" alt="Razer White Edition">
+                    <span>White Edition</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phân chia theo loại -->
+        <section class="category-showcase mb-8">
+            <h2 class="mb-4">Chuyên mục</h2>
+            <div class="grid grid-cols-3 gap-6">
+                <div class="category-featured-card">
+                    <img src="img/razer_keyboard_v3.jpg" alt="Bàn phím">
+                    <h3>Bàn phím</h3>
+                    <p>Phím cơ Razer chuẩn gaming, phù hợp học và giải trí.</p>
+                </div>
+                <div class="category-featured-card">
+                    <img src="img/g502.jpg" alt="Chuột">
+                    <h3>Chuột</h3>
+                    <p>Chuột gaming chính xác, nhẹ, đa nút.</p>
+                </div>
+                <div class="category-featured-card">
+                    <img src="img/razer_headphone_v4pro.jpg" alt="Tai nghe">
+                    <h3>Tai nghe</h3>
+                    <p>Headset over-ear, sound chuẩn, mic rõ.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Danh Mục Nổi Bật -->
+        <section class="mb-8">
+            <h2 class="mb-4">Danh Mục Nổi Bật</h2>
+            <div class="grid grid-cols-4 gap-6">
+                <div class="category-box" onclick="window.location.href='cuahang.html?cat=keyboard'">
+                    <div class="category-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <h4>Bàn Phím Cơ</h4>
+                    <p style="font-size: 0.8rem">24+ Sản phẩm</p>
+                </div>
+                <div class="category-box" onclick="window.location.href='cuahang.html?cat=mouse'">
+                    <div class="category-icon"><i class="fa-solid fa-mouse"></i></div>
+                    <h4>Chuột Gaming</h4>
+                    <p style="font-size: 0.8rem">16+ Sản phẩm</p>
+                </div>
+                <div class="category-box" onclick="window.location.href='cuahang.html?cat=headset'">
+                    <div class="category-icon"><i class="fa-solid fa-headphones"></i></div>
+                    <h4>Tai Nghe Audio</h4>
+                    <p style="font-size: 0.8rem">10+ Sản phẩm</p>
+                </div>
+                <div class="category-box" onclick="window.location.href='cuahang.html?cat=desk'">
+                    <div class="category-icon"><i class="fa-solid fa-chair"></i></div>
+                    <h4>Góc Làm Việc</h4>
+                    <p style="font-size: 0.8rem">8+ Sản phẩm</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sản Phẩm Demo (Slider Mode) -->
+        <section class="mb-8" style="padding: 2rem 0;">
+            <h2 style="font-size: 1.5rem; color: var(--brand-text); margin-bottom: 1.5rem;">Tất Cả Sản Phẩm Demo</h2>
+            <div style="position: relative; width: 100%;">
+                <button onclick="slideProducts('left')" class="btn slide-btn slide-btn-left"><i class="fa-solid fa-chevron-left"></i></button>
+                <div style="overflow: hidden; width: 100%; padding: 1rem 0;">
+                    <div class="flex gap-6 slider-mode" id="home-products-grid" style="overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1rem;">
+                        <!-- JS sẽ render sản phẩm vào đây -->
+                    </div>
+                </div>
+                <button onclick="slideProducts('right')" class="btn slide-btn slide-btn-right"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Khuyến Mãi Nổi Bật -->
+        <section class="mb-8"
+            style="background-color: var(--white); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm); border: 1px solid var(--brand-light);">
+            <div class="flex justify-between items-center mb-6">
+                <h2 style="font-size: 1.5rem; color: var(--brand-text);">Sản Phẩm Khuyến Mãi</h2>
+                <a href="khuyenmai.html"
+                    style="color: var(--brand-deep); font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: var(--radius-full); background: var(--brand-light);">Xem
+                    tất cả <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="grid grid-cols-4 gap-6" id="home-promo-grid">
+                <!-- JS sẽ render sản phẩm vào đây -->
+            </div>
+        </section>
+
+        <!-- Góc Setup Gaming -->
+        <section class="mb-8" style="padding: 2rem 0;">
+            <div class="flex justify-between items-center mb-6">
+                <h2 style="font-size: 1.5rem; color: var(--brand-text);">Góc Setup Gaming</h2>
+                <a href="setup.html" style="color: var(--brand-deep); font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: var(--radius-full); background: var(--brand-light);">Khám phá thêm <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="grid md-grid-cols-2 grid-cols-4 gap-8" style="grid-template-columns: repeat(3, 1fr);">
+                <!-- Combo 1: Razer -->
+                <div class="setup-card">
+                    <div class="setup-img-container">
+                        <img src="img/razer_keyboard_chroma.jpg" alt="Combo Razer">
+                        <span class="setup-like"><i class="fa-regular fa-heart"></i> 318</span>
+                    </div>
+                    <div class="setup-info">
+                        <h3>Combo Razer</h3>
+                        <p>Thiết kế gaming Razer mạnh mẽ, đồng bộ với bàn phím và headset hiệu năng cao.</p>
+                        <span class="setup-badge">Razer Chroma + Razer V4 Pro</span>
+                    </div>
+                </div>
+
+                <!-- Combo 2: Logitech -->
+                <div class="setup-card">
+                    <div class="setup-img-container">
+                        <img src="img/logietech_keyboard_gprox.jpg" alt="Combo Logitech">
+                        <span class="setup-like"><i class="fa-regular fa-heart"></i> 284</span>
+                    </div>
+                    <div class="setup-info">
+                        <h3>Combo Logitech</h3>
+                        <p>Độ bền và ổn định cho người dùng văn phòng và game thủ với gear Logitech.</p>
+                        <span class="setup-badge">Logitech Pro X + Logitech G304</span>
+                    </div>
+                </div>
+
+                <!-- Combo 3: HyperX + Razer V3 -->
+                <div class="setup-card">
+                    <div class="setup-img-container">
+                        <img src="img/hyperx_headphone_black.jpg" alt="Combo HyperX + Razer V3">
+                        <span class="setup-like"><i class="fa-regular fa-heart"></i> 371</span>
+                    </div>
+                    <div class="setup-info">
+                        <h3>Combo HyperX + Razer V3</h3>
+                        <p>Âm thanh HyperX êm tai kết hợp cùng chuột Razer V3 chuẩn tốc độ và phản hồi.</p>
+                        <span class="setup-badge">HyperX Black + Razer V3</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="margin-top: 4rem;">
+        <div class="container flex justify-center">
+            <p style="font-size: 0.95rem; text-align: center; width: 100%;">Tên: Trần Lâm Quốc Anh | Lớp: D23-TH06 | Ca: thứ 6 Ca 1</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

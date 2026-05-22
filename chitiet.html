@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenQStore - Chi Tiết Sản Phẩm</title>
+    <!-- CSS Thuần -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chitiet.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container flex items-center justify-between w-full">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">Z</div>
+                <span>ZenQ<span style="color: var(--brand-deep)">Store</span></span>
+            </a>
+            <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <div class="dropdown">
+                    <a href="cuahang.html" style="display: flex; align-items: center; gap: 0.25rem;">Sản Phẩm <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="cuahang.html?cat=keyboard">Bàn Phím Cơ</a>
+                        <a href="cuahang.html?cat=mouse">Chuột Gaming</a>
+                        <a href="cuahang.html?cat=headset">Tai Nghe Audio</a>
+                        <a href="cuahang.html?cat=desk">Góc Làm Việc</a>
+                    </div>
+                </div>
+                <a href="khuyenmai.html">Khuyến Mãi <span class="badge">HOT</span></a>
+                <a href="setup.html">Góc Gaming</a>
+                <div class="dropdown">
+                    <a href="lab.html" style="display: flex; align-items: center; gap: 0.25rem;">Lab <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="LAB/lab1/lab.html">Lab 1: HTML</a>
+                        <a href="LAB/lab2/lab.html">Lab 2: Table & List</a>
+                        <a href="LAB/lab3/lab.html">Lab 3: Frame & Form</a>
+                        <a href="LAB/lab4/lab.html">Lab 4: CSS cơ bản</a>
+                        <a href="LAB/lab5/lab.html">Lab 5: Thuộc tính CSS</a>
+                        <a href="LAB/lab6/lab.html">Lab 6: Layout CSS</a>
+                        <a href="LAB/lab7/lab.html">Lab 7: Javascript</a>
+                        <a href="LAB/lab8/lab.html">Lab 8: JS nâng cao</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i> Giỏ Hàng
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-view container" id="detail-page" style="margin-top: 2rem;">
+        
+        <!-- Breadcrumb -->
+        <div style="font-size: 0.85rem; color: rgba(44, 62, 80, 0.5); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+            <a href="index.html" style="color: inherit;">Trang Chủ</a>
+            <i class="fa-solid fa-chevron-right" style="font-size: 0.6rem;"></i>
+            <a href="cuahang.html" style="color: inherit;">Sản phẩm</a>
+            <i class="fa-solid fa-chevron-right" style="font-size: 0.6rem;"></i>
+            <span id="detail-breadcrumb" style="color: var(--brand-text); font-weight: 500;">Tên sản phẩm</span>
+        </div>
+
+        <div class="product-detail-container">
+            <div class="grid grid-cols-2 gap-8 align-start">
+                <!-- Gallery -->
+                <div style="flex: 1;">
+                    <div class="gallery-main">
+                        <img id="detail-main-img" src="" alt="Sản phẩm">
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span id="detail-cat-badge" class="product-info-cat">Danh Mục</span>
+                        <h1 id="detail-title" class="product-info-title">Tên Sản Phẩm</h1>
+                        
+                        <!-- Đánh giá -->
+                        <div class="flex items-center gap-2 mb-4">
+                            <div style="color: #fbbf24; font-size: 0.8rem;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span style="font-size: 0.75rem; color: rgba(44, 62, 80, 0.5);">(45 đánh giá)</span>
+                        </div>
+
+                        <!-- Giá -->
+                        <div class="flex items-center gap-4 mb-4">
+                            <span id="detail-price" class="product-info-price">0đ</span>
+                            <span id="detail-original-price" style="font-size: 1.1rem; text-decoration: line-through; color: rgba(44, 62, 80, 0.4);"></span>
+                        </div>
+
+                        <!-- Mô tả -->
+                        <p id="detail-desc" style="line-height: 1.6; margin-bottom: 1.5rem;"></p>
+
+                        <!-- Thông số kỹ thuật -->
+                        <div class="specs-grid" id="detail-specs-grid">
+                            <!-- JS Render -->
+                        </div>
+                    </div>
+
+                    <!-- Mua hàng -->
+                    <div class="flex items-center gap-4 mt-4">
+                        <div class="qty-control">
+                            <button onclick="changeQty(-1)">-</button>
+                            <input type="text" id="detail-qty" value="1" readonly>
+                            <button onclick="changeQty(1)">+</button>
+                        </div>
+                        <button class="btn btn-primary" onclick="addDetailToCart()" style="flex-grow: 1; height: 3.5rem; border-radius: var(--radius-md); font-size: 1.1rem;">
+                            <i class="fa-solid fa-cart-plus"></i> Thêm Vào Giỏ Hàng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div class="product-tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab('desc', this)">Mô tả chi tiết</button>
+                <button class="tab-btn" onclick="switchTab('specs', this)">Thông số kỹ thuật</button>
+                <button class="tab-btn" onclick="switchTab('reviews', this)">Đánh giá (45)</button>
+            </div>
+            
+            <div class="tab-content" id="tab-desc">
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Đặc điểm nổi bật</h3>
+                <p style="margin-bottom: 1rem; line-height: 1.8;">Sản phẩm được chế tác tinh xảo, mang lại trải nghiệm đỉnh cao cho game thủ và người dùng chuyên nghiệp. Thiết kế công thái học giúp giảm thiểu mệt mỏi trong thời gian dài sử dụng.</p>
+                <img src="" id="detail-long-img" alt="Detail" style="width: 100%; max-height: 400px; object-fit: contain; border-radius: var(--radius-md); margin: 1.5rem 0; background-color: var(--brand-light); border: 1px solid var(--brand-blue);">
+                <p style="line-height: 1.8;">Chất liệu cao cấp đảm bảo độ bền vượt trội. Công nghệ hiện đại độc quyền mang lại tốc độ phản hồi nhanh chóng, hỗ trợ tối đa hiệu suất gõ và chơi game ở cấp độ cao nhất.</p>
+            </div>
+            
+            <div class="tab-content hidden" id="tab-specs">
+                <table class="specs-table">
+                    <tbody>
+                        <tr><td>Thương hiệu</td><td>ZenQStore</td></tr>
+                        <tr><td>Bảo hành</td><td>24 tháng</td></tr>
+                        <tr><td>Kết nối</td><td id="detail-tab-conn"></td></tr>
+                        <tr><td>Kích thước</td><td id="detail-tab-size"></td></tr>
+                        <tr><td>Công nghệ</td><td id="detail-tab-switch"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tab-content hidden" id="tab-reviews">
+                <p style="margin-bottom: 1.5rem; color: rgba(44, 62, 80, 0.7);">Khách hàng nói gì về sản phẩm này?</p>
+                <div style="border-bottom: 1px solid var(--brand-blue); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div style="width: 45px; height: 45px; background: var(--brand-deep); color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 1.2rem;">T</div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.2rem;">Tuấn Anh</h4>
+                            <div style="color: #fbbf24; font-size: 0.7rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.95rem; color: rgba(44, 62, 80, 0.8); line-height: 1.6;">Sản phẩm chất lượng rất tốt, đáng đồng tiền bát gạo. Đóng gói cẩn thận, thiết kế sang trọng, phím gõ êm, rất phù hợp với góc setup minimal của mình. Giao hàng cực nhanh.</p>
+                </div>
+                <div style="border-bottom: 1px solid var(--brand-blue); padding-bottom: 1.5rem;">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div style="width: 45px; height: 45px; background: #64748b; color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 1.2rem;">H</div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.2rem;">Hoàng Yến</h4>
+                            <div style="color: #fbbf24; font-size: 0.7rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.95rem; color: rgba(44, 62, 80, 0.8); line-height: 1.6;">Màu sắc thực tế hơi nhạt hơn so với ảnh một chút, nhưng bù lại hiệu năng rất ổn định. Kết nối không dây không bị delay.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="margin-top: 4rem;">
+        <div class="container flex justify-center">
+            <p style="font-size: 0.95rem; text-align: center; width: 100%;">Tên: Trần Lâm Quốc Anh | Lớp: D23-TH06 | Ca: thứ 6 Ca 1</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenQStore - Khuyến Mãi</title>
+    <!-- CSS Thuần -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/khuyenmai.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container flex items-center justify-between w-full">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">Z</div>
+                <span>ZenQ<span style="color: var(--brand-deep)">Store</span></span>
+            </a>
+            <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <div class="dropdown">
+                    <a href="cuahang.html" style="display: flex; align-items: center; gap: 0.25rem;">Sản Phẩm <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="cuahang.html?cat=keyboard">Bàn Phím Cơ</a>
+                        <a href="cuahang.html?cat=mouse">Chuột Gaming</a>
+                        <a href="cuahang.html?cat=headset">Tai Nghe Audio</a>
+                        <a href="cuahang.html?cat=desk">Góc Làm Việc</a>
+                    </div>
+                </div>
+                <a href="khuyenmai.html" class="active">Khuyến Mãi <span class="badge">HOT</span></a>
+                <a href="setup.html">Góc Gaming</a>
+                <div class="dropdown">
+                    <a href="lab.html" style="display: flex; align-items: center; gap: 0.25rem;">Lab <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="LAB/lab1/lab.html">Lab 1: HTML</a>
+                        <a href="LAB/lab2/lab.html">Lab 2: Table & List</a>
+                        <a href="LAB/lab3/lab.html">Lab 3: Frame & Form</a>
+                        <a href="LAB/lab4/lab.html">Lab 4: CSS cơ bản</a>
+                        <a href="LAB/lab5/lab.html">Lab 5: Thuộc tính CSS</a>
+                        <a href="LAB/lab6/lab.html">Lab 6: Layout CSS</a>
+                        <a href="LAB/lab7/lab.html">Lab 7: Javascript</a>
+                        <a href="LAB/lab8/lab.html">Lab 8: JS nâng cao</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i> Giỏ Hàng
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-view container" style="margin-top: 2rem;">
+        
+        <!-- Promo Hero -->
+        <div class="promo-hero">
+            <div style="flex: 1">
+                <span class="badge" style="background-color: #ef4444; padding: 0.25rem 0.75rem;">ĐẠI TIỆC THÁNG 5</span>
+                <h1 class="promo-hero-title">GIẢM KỊCH SÀN ĐẾN 45%</h1>
+                <p style="color: #475569; font-size: 1.1rem; max-width: 500px;">Áp dụng cho toàn bộ các combo sản phẩm chuột và phím cơ khi mua cùng trong tuần lễ này.</p>
+            </div>
+            <div class="countdown-box">
+                <span style="font-weight: bold; text-transform: uppercase;">Ưu Đãi Chỉ Còn</span>
+                <div class="time" id="promo-deadline-label">7 Ngày 12 Giờ</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-top: 4rem;">Sản Phẩm Đang Khuyến Mãi</h2>
+        
+        <!-- Grid hiển thị Promo (Tái sử dụng style của Home) -->
+        <div class="grid grid-cols-4 gap-6 promo-items-grid" id="promo-products-grid">
+            <!-- JS sẽ render sản phẩm vào đây -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="margin-top: 4rem;">
+        <div class="container flex justify-center">
+            <p style="font-size: 0.95rem; text-align: center; width: 100%;">Tên: Trần Lâm Quốc Anh | Lớp: D23-TH06 | Ca: thứ 6 Ca 1</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Render Promo Products logic
+        window.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('promo-products-grid');
+            if (grid) {
+                const promoItems = productsDB.filter(p => p.isPromo);
+                promoItems.forEach(p => {
+                    grid.innerHTML += createProductCard(p);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

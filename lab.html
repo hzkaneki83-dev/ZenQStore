@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenQStore - Lab Tổng Hợp</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .lab-card {
+            background-color: var(--white);
+            border: 1px solid var(--brand-blue);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+        }
+        .lab-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+            border-color: var(--brand-deep);
+        }
+        .lab-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--brand-deep);
+            border-bottom: 2px solid var(--brand-light);
+            padding-bottom: 0.75rem;
+        }
+        .lab-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2rem 0;
+            flex-grow: 1;
+        }
+        .lab-card ul li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .lab-card ul li i {
+            color: var(--brand-deep);
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        .lab-card ul li a {
+            color: var(--brand-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .lab-card ul li a:hover {
+            color: var(--brand-deep);
+            transform: translateX(5px);
+        }
+        .btn-lab {
+            background-color: var(--brand-blue);
+            color: var(--brand-deep);
+            border: none;
+            width: 100%;
+            margin-top: auto;
+            padding: 0.8rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-lab:hover {
+            background-color: var(--brand-deep);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container flex items-center justify-between w-full">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">Z</div>
+                <span>ZenQ<span style="color: var(--brand-deep)">Store</span></span>
+            </a>
+            <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html">Trang Chủ</a>
+                <div class="dropdown">
+                    <a href="cuahang.html" style="display: flex; align-items: center; gap: 0.25rem;">Sản Phẩm <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="cuahang.html?cat=keyboard">Bàn Phím Cơ</a>
+                        <a href="cuahang.html?cat=mouse">Chuột Gaming</a>
+                        <a href="cuahang.html?cat=headset">Tai Nghe Audio</a>
+                    </div>
+                </div>
+                <a href="khuyenmai.html">Khuyến Mãi <span class="badge">HOT</span></a>
+                <a href="setup.html">Góc Gaming</a>
+                <div class="dropdown">
+                    <a href="lab.html" class="active" style="display: flex; align-items: center; gap: 0.25rem;">Lab <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="">Lab 1: HTML</a>
+                        <a href="">Lab 2: Table & List</a>
+                        <a href="">Lab 3: Frame & Form</a>
+                        <a href="">Lab 4: CSS cơ bản</a>
+                        <a href="">Lab 5: Thuộc tính CSS</a>
+                        <a href="">Lab 6: Layout CSS</a>
+                        <a href="">Lab 7: Javascript</a>
+                        <a href="">Lab 8: JS nâng cao</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i> Giỏ Hàng
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-view container" style="margin-top: 2rem; margin-bottom: 4rem;">
+        <h1 class="mb-8 text-center" style="font-size: 2rem;">Tổng Hợp Bài Tập Lab</h1>
+        
+        <div class="grid grid-cols-4 gap-6">
+            <!-- Lab 1 -->
+            <div class="lab-card">
+                <h3>Lab01: HTML</h3>
+                <ul>
+                    
+                    <li><a href="labthuchanh/Lab1/Vi_du/Lab1_bai4,5.html"><i class="fa-regular fa-file-code"></i> Lab1_4,5</a></li>
+                </ul>
+                
+            </div>
+
+            <!-- Lab 2 -->
+            <div class="lab-card">
+                <h3>Lab02: Table & List</h3>
+                <ul>
+                    <li><a href="labthuchanh/Lab2/lab02_1.html"><i class="fa-regular fa-file-code"></i> Lab2_1</a></li>
+                    <li><a href="labthuchanh/Lab2/lab02_2.html"><i class="fa-regular fa-file-code"></i> Lab2_2</a></li>
+                    <li><a href="labthuchanh/Lab2/lab02_3.html"><i class="fa-regular fa-file-code"></i> Lab2_3</a></li>
+                </ul>
+                
+            </div>
+
+            <!-- Lab 3 -->
+            <div class="lab-card">
+                <h3>Lab03: Frame & Form</h3>
+                <ul>
+                    <li><a href="labthuchanh/Lab3/Vi_du_Lab01/lab03_1.html"><i class="fa-regular fa-file-code"></i> Lab3_1</a></li>
+                    <li><a href="labthuchanh/Lab3/Vi_du_Lab01/lab03_2.html"><i class="fa-regular fa-file-code"></i> Lab3_2</a></li>
+                    <li><a href="labthuchanh/Lab3/Vi_du_Lab01/lab03_3.html"><i class="fa-regular fa-file-code"></i> Lab3_3</a></li>
+                </ul>
+               
+            </div>
+
+            <!-- Lab 4 -->
+            <div class="lab-card">
+                <h3>Lab04: CSS cơ bản</h3>
+                <ul>
+                    <li><a href="labthuchanh/Lab4/Vi_du/lab04_1.html"><i class="fa-brands fa-css3-alt"></i> Lab4_1</a></li>
+                    <li><a href="labthuchanh/Lab4/Vi_du/lab04_2.html"><i class="fa-brands fa-css3-alt"></i> Lab4_2</a></li>
+                    <li><a href="labthuchanh/Lab4/Vi_du/lab04_3.html"><i class="fa-brands fa-css3-alt"></i> Lab4_3</a></li>
+                </ul>
+                
+            </div>
+
+            <!-- Lab 5 -->
+            <div class="lab-card">
+                <h3>Lab05: Các thuộc tính CSS</h3>
+                <ul>
+                    <li><a href="labthuchanh/lab5/Lab05/Vi_du/lab05_1.html"><i class="fa-brands fa-css3-alt"></i> Lab5_1</a></li>
+                    <li><a href="labthuchanh/lab5/Lab05/lab05_2.html"><i class="fa-brands fa-css3-alt"></i> Lab5_2</a></li>
+                </ul>
+                
+            </div>
+
+            <!-- Lab 6 -->
+            <div class="lab-card">
+                <h3>Lab06: Xây dựng layout responsive bằng CSS</h3>
+                <ul>
+                    <li><a href="labthuchanh/Lab6/lab06_1.html"><i class="fa-solid fa-mobile-screen"></i> Lab6_1</a></li>
+                    <li><a href="labthuchanh/Lab6/Bai_2_Minh_hoa_layout/lab06_2.html"><i class="fa-solid fa-mobile-screen"></i> Lab6_2</a></li>
+                    <li><a href="labthuchanh/Lab6/Vi_du/lab06_3.html"><i class="fa-solid fa-mobile-screen"></i> Lab6_3</a></li>
+                </ul>
+               
+            </div>
+
+            <!-- Lab 7 -->
+            <div class="lab-card">
+                <h3>Lab07: Javascript</h3>
+                <ul>
+                    <li><a href="labthuchanh/Lab7/Vi_du/lab07_1.html"><i class="fa-brands fa-js"></i> Lab7_1</a></li>
+                    <li><a href="labthuchanh/Lab7/demo_bai_2/lab07_2.html"><i class="fa-brands fa-js"></i> Lab7_2</a></li>
+                </ul>
+                
+            </div>
+
+            <!-- Lab 8 -->
+            <div class="lab-card">
+                <h3>Lab08: Javascript nâng cao</h3>
+                <ul>
+                    <li><a href="labthuchanh/Lab8/Vi_du_1/lab8_1.html"><i class="fa-brands fa-js"></i> Lab8_1</a></li>
+                    <li><a href="labthuchanh/Lab8/Vi_du_1/lab08_2.html"><i class="fa-brands fa-js"></i> Lab8_2</a></li>
+                    <li><a href="labthuchanh/Lab8/Vi_du_1/lab08_3.html"><i class="fa-brands fa-js"></i> Lab8_3</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="margin-top: 4rem;">
+        <div class="container flex justify-center">
+            <p style="font-size: 0.95rem; text-align: center; width: 100%;">Tên: Trần Lâm Quốc Anh | Lớp: D23-TH06 | Ca: thứ 6 Ca 1</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

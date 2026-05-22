@@ -1,0 +1,43 @@
+
+.promo-hero {
+    background: linear-gradient(to right, #fef2f2, #fff7ed);
+    border: 1px solid #fee2e2;
+    border-radius: var(--radius-xl);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2rem 0;
+}
+
+.promo-hero-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #1e293b;
+    margin: 1rem 0 0.5rem;
+}
+
+.countdown-box {
+    background-color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #fee2e2;
+    text-align: center;
+}
+
+.countdown-box span:first-child {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.countdown-box .time {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ef4444;
+    margin-top: 0.25rem;
+}
+
+.promo-items-grid {
+    margin-top: 3rem;
+}
